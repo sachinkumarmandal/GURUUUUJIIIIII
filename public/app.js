@@ -47,10 +47,16 @@
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const hindi = /[\u0900-\u097F]/.test(text);
-    const v = voices.find((x) => x.lang.startsWith(hindi ? "hi" : "en-IN")) ||
+    const lang = hindi ? "hi" : "en-IN";
+    const v = voices.find((x) => x.lang.startsWith("hi") && /madhur|prabhat|male/i.test(x.name)) ||
+              voices.find((x) => x.lang.startsWith("en-IN") && /prabhat|ravi|male/i.test(x.name)) ||
+              voices.find((x) => x.lang.startsWith(lang) && /natural|online/i.test(x.name)) ||
+              voices.find((x) => x.lang.startsWith(lang)) ||
+              voices.find((x) => x.lang.startsWith("hi") && /natural|online/i.test(x.name)) ||
               voices.find((x) => x.lang.startsWith("hi")) ||
               voices.find((x) => x.lang.startsWith("en"));
     if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = 0.95;
     speechSynthesis.speak(u);
   }
   speakToggle.addEventListener("change", () => {
