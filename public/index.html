@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guruji</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Guruji</h1>
+      <button id="clearBtn" class="ghost" type="button">Naya chat</button>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite">
+      <div class="msg bot"><div class="bubble">Namaste! Main Guruji hoon. Bolo, kya poochna hai?</div></div>
+    </section>
+
+    <form id="form" class="composer" autocomplete="off">
+      <button id="micBtn" type="button" class="mic" aria-label="Bol kar poochho">Mic</button>
+      <input id="input" type="text" maxlength="2000" placeholder="Yahan likho..." />
+      <button id="sendBtn" type="submit" class="send">Bhejo</button>
+    </form>
+
+    <footer class="opts">
+      <label><input type="checkbox" id="speakToggle" checked /> Awaaz me jawab</label>
+      <label>Mic bhasha
+        <select id="langSelect">
+          <option value="hi-IN">Hindi</option>
+          <option value="en-IN">English (India)</option>
+        </select>
+      </label>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
